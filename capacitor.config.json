@@ -1,0 +1,11 @@
+{
+  "appId": "com.bawajirunner.game",
+  "appName": "Bawa Ji Runner",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "backgroundColor": "#0C1712"
+  }
+}

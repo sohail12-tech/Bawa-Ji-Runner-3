@@ -1,0 +1,6 @@
+{
+  "name": "Bawa Ji Runner — Pakistani 3D Endless Runner",
+  "description": "A complete Pakistani 3D endless runner through Lahore Railway Station, Anarkali Bazaar, Lahore City Roads, Village Canals, and Northern Mountain Roads with 4 playable characters, GLB/GLTF import, missions, power-ups, and custom voice-over audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
