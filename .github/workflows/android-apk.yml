@@ -24,13 +24,19 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+       
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+          packages: ''
 
-      - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Extract and restore project
+      - name: Accept Licenses and Install SDK
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+     - name: Extract and restore project
         run: |
           mkdir -p /tmp/bjr3
           unzip -q Bawa-Ji-Runner-3.zip -d /tmp/bjr3
