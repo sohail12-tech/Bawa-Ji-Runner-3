@@ -14,7 +14,7 @@ jobs:
   build:
     name: Build Android APK
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
@@ -35,20 +35,17 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Configure existing Android SDK
+      - name: Configure Android SDK
         run: |
-          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
-
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)
 
           if [ -z "$SDKMANAGER" ]; then
-            echo "ERROR: Android sdkmanager not found."
+            echo "ERROR: sdkmanager not found"
             exit 1
           fi
 
-          echo "Using SDK manager: $SDKMANAGER"
           echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 
       - name: Accept Android SDK licenses
         shell: bash
@@ -95,8 +92,18 @@ jobs:
           test -d public/assets/audio
           echo "All required game files found."
 
+      - name: Fix esbuild version compatibility
+        run: |
+          npm pkg set 'devDependencies.esbuild=^0.28.2'
+          echo "Updated esbuild version:"
+          npm pkg get devDependencies.esbuild
+
       - name: Install project dependencies
         run: npm install --no-audit --no-fund
+
+      - name: Verify dependency versions
+        run: |
+          npm ls vite esbuild @vitejs/plugin-react --depth=0
 
       - name: Build web game
         run: npm run build
